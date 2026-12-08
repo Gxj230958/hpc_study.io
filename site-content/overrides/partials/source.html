@@ -1,0 +1,15 @@
+{% set snapshot = config.extra.repo_snapshot %}
+<div class="repo-stats" role="group" aria-label="GitHub repository" data-repo-url="{{ config.repo_url }}">
+  <a class="repo-home md-icon" href="{{ config.repo_url }}" aria-label="Open {{ config.repo_name }} on GitHub" title="{{ config.repo_name }}">
+    {% include ".icons/fontawesome/brands/github.svg" %}
+  </a>
+  {% for key, label, icon, path in [
+    ("stars", "Stars", "star", "stargazers"),
+    ("forks", "Forks", "repo-forked", "forks")
+  ] %}
+    <a class="repo-stat" href="{{ config.repo_url }}/{{ path }}" title="Last checked {{ snapshot.checked }}">
+      <span class="md-icon" aria-hidden="true">{% include ".icons/octicons/" ~ icon ~ "-16.svg" %}</span>
+      {{ label }} <strong data-count="{{ key }}">{{ snapshot[key] }}</strong>
+    </a>
+  {% endfor %}
+</div>

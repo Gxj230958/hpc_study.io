@@ -9,6 +9,7 @@ site_dir: site
 copyright: Based on HPC Wiki Team and contributors. CC BY-NC-SA 4.0.
 theme:
   name: material
+  custom_dir: site-content/overrides
   language: en
   font: false
   icon:
@@ -62,6 +63,10 @@ markdown_extensions:
       alternate_style: true
 extra:
   generator: false
+  repo_snapshot:
+    stars: 42
+    forks: 1
+    checked: "2026-12-08T08:19:41+00:00"
   alternate:
     - name: English
       link: /hpc_study.io/
@@ -77,6 +82,7 @@ extra_javascript:
   - static/vendor/mathjax/tex-mml-chtml.js
   - static/vendor/mermaid.min.js
   - static/js/study.js
+  - assets/repo-stats.js
 hooks:
   - scripts/study-hooks.py
   - scripts/shared-assets.py

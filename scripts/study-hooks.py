@@ -1,7 +1,7 @@
 """Assets, compatibility anchors and downloadable runnable sources."""
 import html
 import json
-import os
+from itertools import groupby
 from pathlib import Path
 import sys
 import zipfile
@@ -34,11 +34,24 @@ def on_page_markdown(markdown, page, **kwargs):
         markdown = markdown.replace("<!-- URL_MAP -->", table)
     if page.file.src_uri == "learning/labs.md":
         labs = json.loads((ROOT / "course/labs.json").read_text())["labs"]
-        table = "| Experiment | Level | Minutes | Hardware | Local primary | Answer | Validation |\n| --- | --- | ---: | --- | --- | --- | --- |\n"
-        for lab in labs:
-            target = "/hpc_study.io/" + url(lab["page"]) + "#" + lab["anchor"]
-            table += f'| [{lab["id"]}]({target}) | {lab["difficulty"]} | {lab["duration_minutes"]} | {lab["hardware"]} | {"yes" if lab["local_executable"] else "no"} | closed | {lab["validation_status"]} |\n'
-        markdown = markdown.replace("<!-- LAB_INVENTORY -->", table)
+        sections = []
+        for source, entries in groupby(labs, key=lambda lab: lab["page"]):
+            module_page = kwargs["files"].get_file_from_path(source).page
+            titles = {h["id"]: h["title"] for h in headings(Path(module_page.file.abs_src_path).read_text())}
+            sections.append(f"## {module_page.title}")
+            for lab in entries:
+                title = html.escape(titles[lab["anchor"]])
+                target = "/hpc_study.io/" + url(source) + "#" + lab["anchor"]
+                status = html.escape(lab["validation_status"].replace("-", " "))
+                primary = "yes" if lab["local_executable"] else "no"
+                sections.append(
+                    f'<div class="lab-entry"><a href="{target}">{title}</a>'
+                    f'<p>{html.escape(lab["task"])}</p>'
+                    f'<p class="lab-meta">{lab["difficulty"].capitalize()} · {lab["duration_minutes"]} min'
+                    f' · {html.escape(lab["hardware"])}</p>'
+                    f'<p class="lab-meta">Validation: {status} · Local primary: {primary}</p></div>'
+                )
+        markdown = markdown.replace("<!-- LAB_INVENTORY -->", "\n\n".join(sections))
     records = [r for r in inventory() if r["english"] == page.file.src_uri]
     if records:
         existing = {h["id"] for h in headings(markdown)}

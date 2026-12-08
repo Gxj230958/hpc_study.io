@@ -1,9 +1,11 @@
 # Experiment Inventory
 
-There are eight assessed modules and 24 experiments. Each has a ten-minute warm-up, twenty-minute core and thirty-minute stretch. Times include interpretation, and source programs remain deliberately small.
+Choose a module, then start with its 10-minute warm-up. Each module also has a 20-minute core task and a 30-minute stretch task. Check the hardware line before you begin.
 
-All Answer explanations are closed until opened. Local executability describes the primary hardware configuration, not whether a fallback exists. A passed fallback does not validate unavailable hardware. Datacenter exercises are analysis; their optional CPU calculator does not execute A100/H100/H200 work.
+[Download runnable sources](/hpc_study.io/downloads/hpc-study-examples.zip) · [Download the experiment manifest](/hpc_study.io/downloads/labs.json)
 
 <!-- LAB_INVENTORY -->
 
-[Download the manifest](/hpc_study.io/downloads/labs.json) or [all runnable sources](/hpc_study.io/downloads/hpc-study-examples.zip). The checker requires every difficulty, full metadata, working source paths and one closed answer attached to each experiment. See [validation](validation.md) for dates, commands and limits.
+## Reading the results
+
+**Local primary** indicates whether the primary configuration runs in the documented course environment. Each validation status records which configuration was checked. Datacenter exercises use specifications and an optional CPU calculator. Open the Answer in each lesson to compare your reasoning, and see the [validation record](validation.md) for dates, commands and limitations.

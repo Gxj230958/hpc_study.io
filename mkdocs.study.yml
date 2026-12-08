@@ -17,13 +17,13 @@ theme:
   palette:
     - scheme: default
       primary: white
-      accent: teal
+      accent: deep orange
       toggle:
         icon: material/weather-night
         name: Dark mode
     - scheme: slate
       primary: black
-      accent: teal
+      accent: deep orange
       toggle:
         icon: material/weather-sunny
         name: Light mode
@@ -72,6 +72,7 @@ extra:
 extra_css:
   - static/css/study.css
   - static/css/course.css
+  - assets/handbook.css
 extra_javascript:
   - static/vendor/mathjax/tex-mml-chtml.js
   - static/vendor/mermaid.min.js
@@ -82,62 +83,67 @@ hooks:
 nav:
   - Start Here:
       - HPC Study: index.md
-      - Course map: learning/path.md
       - Setup: learning/setup.md
-      - Experiments: learning/labs.md
+  - Course:
+      - Course map: learning/path.md
+      - Machine fundamentals:
+          - Machine fundamentals: hardware/hardware-intro.md
+          - Processors: hardware/processor.md
+          - Memory: hardware/memory.md
+      - CPU parallelism:
+          - CPU parallelism: parallel-programming/parallel-programming-intro.md
+          - Processes and threads: thread-process/intro.md
+          - Processes: thread-process/process.md
+          - Threads: thread-process/thread.md
+          - Task granularity: thread-process/more.md
+          - OpenMP: parallel-programming/openmp.md
+          - Memory model: memory-model/intro.md
+          - Consistency: memory-model/consistency.md
+          - Caches: memory-model/cache.md
+          - NUMA: memory-model/numa.md
+      - MPI and networking:
+          - MPI and networking: parallel-programming/mpi.md
+          - mpi4py: parallel-programming/mpi4py.md
+          - Communication: communication/intro.md
+          - Message models: communication/model.md
+          - Communication cost: communication/cost.md
+          - Deadlock: communication/deadlock.md
+      - CUDA programming:
+          - CUDA programming: gpu/intro.md
+          - Architecture: gpu/arch.md
+          - CUDA kernels: gpu/cuda.md
+          - Tiling and reduction: gpu/cuda-advanced.md
+          - Nsight Systems: gpu/nsys.md
+          - NCCL: gpu/nccl.md
+      - Measurement and benchmarks:
+          - Measurement and benchmarks: performance-analysis/intro.md
+          - Profiling tools: performance-analysis/tools.md
+          - Benchmark design: benchmark/intro.md
+          - HPL: benchmark/hpl.md
+          - HPCG: benchmark/hpcg.md
+          - MLPerf: benchmark/mlperf.md
+      - Scientific computing and ML:
+          - Scientific computing and ML: sci-mlsys/intro.md
+          - Sparse solving: sci-mlsys/sparsity.md
+          - Quantization: sci-mlsys/quantization.md
+          - Training parallelism: sci-mlsys/parallelism.md
+      - Distributed GPUs and clusters:
+          - Distributed GPUs and clusters: clusters/platform-intro.md
+          - Cluster operation: clusters/cluster.md
+          - Distributed experiments: clusters/distributed.md
+          - Software modules: clusters/modules.md
+          - Scheduling: clusters/scheduling.md
+          - Allocated cloud instances: clusters/cloud.md
+      - Datacenter GPU study:
+          - Datacenter GPU study: datacenter/intro.md
+          - Architecture variants: datacenter/architectures.md
+          - Memory and roofline: datacenter/roofline.md
+          - Precision and porting: datacenter/porting.md
+          - Fabrics and MIG: datacenter/topology.md
+          - Scheduling and cost: datacenter/operations.md
+  - Experiments:
+      - Experiment inventory: learning/labs.md
       - Validation: learning/validation.md
-  - CPU and Memory:
-      - Machine fundamentals: hardware/hardware-intro.md
-      - Processors: hardware/processor.md
-      - Memory: hardware/memory.md
-      - CPU parallelism: parallel-programming/parallel-programming-intro.md
-      - Processes and threads: thread-process/intro.md
-      - Processes: thread-process/process.md
-      - Threads: thread-process/thread.md
-      - Task granularity: thread-process/more.md
-      - OpenMP: parallel-programming/openmp.md
-      - Memory model: memory-model/intro.md
-      - Consistency: memory-model/consistency.md
-      - Caches: memory-model/cache.md
-      - NUMA: memory-model/numa.md
-      - MPI and networking: parallel-programming/mpi.md
-      - mpi4py: parallel-programming/mpi4py.md
-      - Communication: communication/intro.md
-      - Message models: communication/model.md
-      - Communication cost: communication/cost.md
-      - Deadlock: communication/deadlock.md
-  - GPU Programming:
-      - CUDA programming: gpu/intro.md
-      - Architecture: gpu/arch.md
-      - CUDA kernels: gpu/cuda.md
-      - Tiling and reduction: gpu/cuda-advanced.md
-      - Nsight Systems: gpu/nsys.md
-      - NCCL: gpu/nccl.md
-  - Performance and Applications:
-      - Measurement and benchmarks: performance-analysis/intro.md
-      - Profiling tools: performance-analysis/tools.md
-      - Benchmark design: benchmark/intro.md
-      - HPL: benchmark/hpl.md
-      - HPCG: benchmark/hpcg.md
-      - MLPerf: benchmark/mlperf.md
-      - Scientific computing and ML: sci-mlsys/intro.md
-      - Sparse solving: sci-mlsys/sparsity.md
-      - Quantization: sci-mlsys/quantization.md
-      - Training parallelism: sci-mlsys/parallelism.md
-  - Clusters:
-      - Distributed GPUs and clusters: clusters/platform-intro.md
-      - Cluster operation: clusters/cluster.md
-      - Distributed experiments: clusters/distributed.md
-      - Software modules: clusters/modules.md
-      - Scheduling: clusters/scheduling.md
-      - Allocated cloud instances: clusters/cloud.md
-  - Datacenter GPUs:
-      - Datacenter GPU study: datacenter/intro.md
-      - Architecture variants: datacenter/architectures.md
-      - Memory and roofline: datacenter/roofline.md
-      - Precision and porting: datacenter/porting.md
-      - Fabrics and MIG: datacenter/topology.md
-      - Scheduling and cost: datacenter/operations.md
   - Reference:
       - Foundations: foundations/what-is-hpc.md
       - History: foundations/hpc-history.md

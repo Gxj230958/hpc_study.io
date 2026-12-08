@@ -47,7 +47,7 @@ with sync_playwright() as playwright:
     for name, width, height in (("desktop", 1440, 1000), ("mobile", 390, 844)):
         page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
         page.on("pageerror", lambda error: failures.append(str(error)))
-        for slug in ["", *modules, "gpu/arch/", "gpu/cuda-advanced/", "learning/labs/",
+        for slug in ["", *modules, "gpu/arch/", "gpu/cuda-advanced/", "learning/labs/", "learning/path/",
                      "datacenter/architectures/", "archive/zh/"]:
             response = page.goto(base + slug, wait_until="load")
             if not response or response.status != 200:
@@ -114,11 +114,19 @@ with sync_playwright() as playwright:
             page.keyboard.press("Escape")
 
         page.goto(base, wait_until="load")
-        groups = ["Start Here", "CPU and Memory", "GPU Programming", "Performance and Applications",
-                  "Clusters", "Datacenter GPUs", "Reference"]
+        groups = ["Start Here", "Course", "Experiments", "Reference"]
         for group in groups:
             if not page.get_by_text(group, exact=True).count():
                 failures.append(f"{name}: navigation group missing: {group}")
+        page.get_by_role("link", name="Start the first experiment").click()
+        page.wait_for_url(base + "hardware/hardware-intro/#inventory")
+        page.goto(base + "learning/labs/")
+        entries = page.locator(".lab-entry > a")
+        if entries.count() != 24:
+            failures.append(f"{name}: experiment index is incomplete")
+        entries.first.click()
+        page.wait_for_url(base + "hardware/hardware-intro/#inventory")
+        page.goto(base)
         if name == "mobile":
             page.locator('.md-header__button[for="__drawer"]').click()
             if not page.locator("#__drawer").is_checked():

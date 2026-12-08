@@ -1,6 +1,6 @@
 /* English course palette. */
 body[data-md-color-scheme][data-md-color-primary] {
-  --paper: #faf8f4;
+  --paper: #ffffff;
   --ink: #25231f;
   --muted: #635e55;
   --rule: #cfc9bf;

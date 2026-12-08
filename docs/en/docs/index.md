@@ -7,23 +7,16 @@ hide:
 <div class="handbook-home" markdown>
 
 <div class="opening" markdown>
-<div class="opening-copy" markdown>
 
 # Know your machine. {#hpc-study}
+
+<div class="opening-copy" markdown>
 
 Learn high-performance computing from the hardware up. Start with a ten-minute inventory of the CPU and memory available to your program.
 
 [Start the first experiment](hardware/hardware-intro.md#inventory){ .md-button .md-button--primary }
 [Set up your environment](learning/setup.md){ .setup-link }
 
-</div>
-<div class="node-figure" role="img" aria-label="Compute node diagram showing system memory connected to the CPU and an optional GPU on the PCIe bus.">
-<div class="node-board" aria-hidden="true">
-<div class="memory-bank"><i></i><i></i><i></i><i></i></div><span class="memory-label">System memory</span>
-<div class="memory-bus"></div><div class="chip"><b>CPU</b></div><div class="pci-bus"></div>
-<div class="accelerator"><b>GPU</b><small>optional</small></div><div class="pci-label">PCIe</div>
-</div>
-<div class="diagram-caption">Inside a compute node</div>
 </div>
 </div>
 
